@@ -16,7 +16,13 @@
 
 ## What you get
 
-Conversations, your messages and Claude's replies, active days, activity calendar, messages per day, activity by hour and by day of week, regenerations and edits, thinking blocks, tool calls by family, files sent and their size, artifacts and their views, and estimated tokens (including the context re-sent with each reply). Export the statistics as JSON or a per-day CSV.
+- **Overview**: conversations, messages and replies, active days, busiest day, period, regenerations and edits, thinking and tool calls, files and artifacts, activity calendar.
+- **Activity**: messages per day, cumulative messages, by month, by day of week, day × hour heatmap.
+- **Habits**: sessions (split by pauses over 30 minutes), average and longest session, longest streak, Claude's median reply time.
+- **Conversations**: sortable table (start, messages, duration, estimated tokens, tool calls, files, regenerations). Titles are hidden by default and never stored.
+- **Content**: average message and reply length, context re-sent with each reply, estimated tokens per day (input, output, context).
+- **Tools & files**: tool calls by family and by tool, file types and sizes, artifacts and their views.
+- Downloads: statistics as JSON (without titles) and a per-day CSV.
 
 Counted values are exact; tokens are estimates, because the export contains no token counts. The export does not say which model was used: for per-model figures, usage rate and API-equivalent cost, use the browser extension [Usage Monitor for Claude](https://github.com/ThomasPixelsOf/Claude-Web-Extension-Monitor).
 

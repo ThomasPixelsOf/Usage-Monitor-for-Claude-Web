@@ -34,12 +34,26 @@
   <div class="row"><label class="chk"><input id="keep" type="checkbox"> Keep the statistics on this device (numbers only)</label><button id="clear" type="button">Clear</button></div>
 
   <section id="results" hidden>
-    <div id="cards" class="cards"></div>
-    <h2>Activity calendar</h2><div id="calendar" class="cal"></div>
-    <h2>Messages per day</h2><div id="daily" class="chart"></div>
-    <div class="two"><div><h2>By hour of day</h2><div id="hours" class="chart"></div></div><div><h2>By day of week</h2><div id="weekdays" class="chart"></div></div></div>
+    <nav class="tabs" role="tablist">
+      <button class="on" data-t="overview">Overview</button><button data-t="activity">Activity</button><button data-t="habits">Habits</button>
+      <button data-t="convs">Conversations</button><button data-t="content">Content</button><button data-t="tools">Tools &amp; files</button>
+    </nav>
+    <div class="tab on" id="t-overview"><div id="cards" class="cards"></div><h2>Activity calendar</h2><div id="calendar" class="cal"></div></div>
+    <div class="tab" id="t-activity">
+      <h2>Messages per day</h2><div id="daily" class="chart"></div>
+      <h2>Cumulative messages</h2><div id="cumul" class="chart"></div>
+      <div class="two"><div><h2>By month</h2><div id="months" class="chart"></div></div><div><h2>By day of week</h2><div id="weekdays" class="chart"></div></div></div>
+      <h2>Day × hour <small class="muted">(when you use Claude)</small></h2><div id="heat" class="cal"></div>
+    </div>
+    <div class="tab" id="t-habits"><div id="habit-cards" class="cards"></div><h2>By hour of day</h2><div id="hours" class="chart"></div></div>
+    <div class="tab" id="t-convs">
+      <div class="row"><label class="chk"><input id="show-titles" type="checkbox"> Show conversation titles (on this device only, never stored)</label></div>
+      <div class="tablewrap"><table id="conv-table"><thead><tr><th data-k="first">Started</th><th data-k="title">Conversation</th><th data-k="msgs" class="n">Messages</th><th data-k="dur" class="n">Duration</th><th data-k="tok" class="n">Tokens <em class="est">estimate</em></th><th data-k="tools" class="n">Tool calls</th><th data-k="files" class="n">Files</th><th data-k="regen" class="n">Regenerations</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="tab" id="t-content"><div id="content-cards" class="cards"></div><h2>Estimated tokens per day <small class="muted">(input, output, context re-sent)</small></h2><div id="tokday" class="chart"></div></div>
+    <div class="tab" id="t-tools"><div id="tool-cards" class="cards"></div><div class="two"><div><h2>Tools used</h2><div id="toolnames" class="list"></div></div><div><h2>File types</h2><div id="filetypes" class="list"></div></div></div></div>
     <div class="row"><button id="exp-json" type="button">Download statistics (JSON)</button><button id="exp-csv" type="button">Download per-day table (CSV)</button></div>
-    <p class="small">Counted values (conversations, messages, regenerations, edits, thinking, tool calls, files, artifacts) are exact. Tokens are estimates (about 4 characters per token, plus the context re-sent with each reply): the export contains no token counts. The export does not say which model was used, so per-model figures and costs are not available here; the browser extension measures them live.</p>
+    <p class="small">Counted values are exact. Tokens are estimates (about 4 characters per token, plus the context re-sent with each reply): the export contains no token counts. Sessions are separated by pauses of more than 30 minutes. The export does not say which model was used, so per-model figures and costs are not available here; the browser extension measures them live.</p>
   </section>
 
   <section id="how" class="how">
