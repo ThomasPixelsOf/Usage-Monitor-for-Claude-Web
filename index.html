@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Usage Monitor for Claude: view your export statistics</title>
+<meta name="description" content="View statistics from your claude.ai data export, entirely in your browser. Nothing is uploaded or stored. Unofficial, not affiliated with Anthropic.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <img src="assets/icon.png" width="36" height="36" alt="">
+  <div><h1>Usage Monitor for Claude</h1><p class="sub">Statistics from your claude.ai data export, computed in your browser</p></div>
+  <nav><a href="#how">How to use</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+</header>
+<p class="notice"><b>Unofficial.</b> Not affiliated with, endorsed by or sponsored by Anthropic. « Claude » is a trademark of Anthropic.</p>
+
+<main>
+  <section class="trust">
+    <div><b>Nothing is uploaded</b><span>Your export is read in this tab only. The page is technically blocked from making any network request (see <a href="privacy.html#verify">how to check</a>).</span></div>
+    <div><b>Nothing is stored</b><span>Close the tab and everything is gone. Optionally keep the numbers (never the text) on this device, and clear them in one click.</span></div>
+    <div><b>Works offline</b><span>You can even disconnect from the internet before opening your export.</span></div>
+  </section>
+
+  <label id="drop" class="drop">
+    <input id="pick" type="file" accept=".zip,.json" multiple>
+    <b>Drop your export here</b>
+    <span>or click to choose <code>conversations-000.zip</code> (add <code>frames-000.zip</code> for artifacts)</span>
+  </label>
+  <p id="status" class="status" role="status"></p>
+  <div class="row"><label class="chk"><input id="keep" type="checkbox"> Keep the statistics on this device (numbers only)</label><button id="clear" type="button">Clear</button></div>
+
+  <section id="results" hidden>
+    <div id="cards" class="cards"></div>
+    <h2>Activity calendar</h2><div id="calendar" class="cal"></div>
+    <h2>Messages per day</h2><div id="daily" class="chart"></div>
+    <div class="two"><div><h2>By hour of day</h2><div id="hours" class="chart"></div></div><div><h2>By day of week</h2><div id="weekdays" class="chart"></div></div></div>
+    <div class="row"><button id="exp-json" type="button">Download statistics (JSON)</button><button id="exp-csv" type="button">Download per-day table (CSV)</button></div>
+    <p class="small">Counted values (conversations, messages, regenerations, edits, thinking, tool calls, files, artifacts) are exact. Tokens are estimates (about 4 characters per token, plus the context re-sent with each reply): the export contains no token counts. The export does not say which model was used, so per-model figures and costs are not available here; the browser extension measures them live.</p>
+  </section>
+
+  <section id="how" class="how">
+    <h2>How to use</h2>
+    <ol>
+      <li>On claude.ai, open <b>Settings → Privacy</b> and click <b>Export data</b>. You receive an email with a download link.</li>
+      <li>Download the archive and unzip it once: it contains <code>conversations-000.zip</code>, <code>frames-000.zip</code> and others.</li>
+      <li>Drop <code>conversations-000.zip</code> (and optionally <code>frames-000.zip</code>) on this page.</li>
+      <li>Read your statistics. Download them as JSON or CSV if you want to keep them.</li>
+    </ol>
+    <p class="small">Want live measurements (models, effort level, usage rate, API-equivalent cost)? Use the browser extension: <a href="https://github.com/ThomasPixelsOf/Claude-Web-Extension-Monitor">Usage Monitor for Claude</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <span>Open source (MIT) · <a href="https://github.com/ThomasPixelsOf/Usage-Monitor-for-Claude-Web">source code</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; legal notice</a></span>
+  <span>No cookies, no trackers, no analytics.</span>
+</footer>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

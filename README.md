@@ -1,2 +1,37 @@
-# Usage-Monitor-for-Claude-Web
-Drop your claude.ai data export and explore your usage: messages, conversations, activity calendar, regenerations, tools, files and estimated tokens. Processed entirely in your browser, nothing uploaded or stored. Unofficial, not affiliated with Anthropic.
+<p align="center"><img src="assets/icon.png" width="96" height="96" alt="Usage Monitor for Claude icon"></p>
+
+<h1 align="center">Usage Monitor for Claude · Web</h1>
+
+<p align="center"><b>Unofficial. Not affiliated with, endorsed by or sponsored by Anthropic.</b></p>
+
+<p align="center">View statistics from your claude.ai data export, <b>entirely in your browser</b>.<br>Nothing is uploaded or stored.</p>
+
+<p align="center"><a href="https://thomaspixelsof.github.io/Usage-Monitor-for-Claude-Web/"><b>Open the tool</b></a></p>
+
+## How to use
+
+1. On claude.ai, open **Settings → Privacy → Export data** and download the archive from the email you receive.
+2. Unzip it once.
+3. Open the tool and drop `conversations-000.zip` (and optionally `frames-000.zip` for artifacts).
+
+## What you get
+
+Conversations, your messages and Claude's replies, active days, activity calendar, messages per day, activity by hour and by day of week, regenerations and edits, thinking blocks, tool calls by family, files sent and their size, artifacts and their views, and estimated tokens (including the context re-sent with each reply). Export the statistics as JSON or a per-day CSV.
+
+Counted values are exact; tokens are estimates, because the export contains no token counts. The export does not say which model was used: for per-model figures, usage rate and API-equivalent cost, use the browser extension [Usage Monitor for Claude](https://github.com/ThomasPixelsOf/Claude-Web-Extension-Monitor).
+
+## Privacy
+
+- The export is read in memory by the page's own code; nothing leaves your device.
+- The page's Content-Security-Policy (`connect-src 'none'`) blocks every network request. Check it in your browser's developer tools (Network tab), or go offline before dropping your file.
+- No cookies, trackers, analytics or external scripts. Optional « keep on this device » stores numbers only, in your browser.
+
+Full details: [Privacy](privacy.html) · [Terms & legal notice](terms.html).
+
+## Development
+
+Plain HTML, CSS and JavaScript modules, no build step and no dependencies. Open `index.html` through any static server (for example `python3 -m http.server`).
+
+## License
+
+[MIT](LICENSE). « Claude » is a trademark of Anthropic, used only to describe compatibility.
