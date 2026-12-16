@@ -1,7 +1,7 @@
 // Usage Monitor for Claude (web). Everything runs in this page: the export is read in memory, nothing is uploaded.
 // The Content-Security-Policy of the page (connect-src 'none') makes any network request impossible.
-import { readZip } from './zip.js';
-import { computeStats } from './stats.js';
+import { readZip } from './zip.js?v=3';
+import { computeStats } from './stats.js?v=3';
 
 const $ = id => document.getElementById(id);
 const nf = new Intl.NumberFormat('en-US'), nf1 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
@@ -53,7 +53,7 @@ function render(S) {
     card('Tokens', tokFmt(S.tokens.input + S.tokens.output), 'input ' + tokFmt(S.tokens.input) + ' · output ' + tokFmt(S.tokens.output) + ' · + ' + tokFmt(S.tokens.context) + ' context re-sent (cache)', true),
     card('Regenerations · edits', nf.format(S.regenerated) + ' · ' + nf.format(S.editedVersions), nf.format(S.editedAfter) + ' message(s) modified after sending'),
     card('Thinking · tool calls', nf.format(S.thinking) + ' · ' + nf.format(toolTotal), Object.entries(S.tools).sort((a, b) => b[1] - a[1]).map(([k, v]) => nf.format(v) + ' ' + k).join(' · ') || 'none'),
-    card('Files · artifacts', nf.format(S.files) + ' · ' + nf.format(S.artifacts), size(S.fileBytes) + ' sent' + (S.artifacts ? ' · ' + nf.format(S.artifactViews) + ' artifact views' : '')),
+    card('Files · artifacts', (S.files ? nf.format(S.files) : '–') + ' · ' + nf.format(S.artifacts), (S.files ? size(S.fileBytes) + ' sent' : 'files are not included in the export') + (S.artifacts ? ' · ' + nf.format(S.artifactViews) + ' artifact views' : '')),
   ].join('');
   calendar(S); daily(S); cumul(S); months(S); heat(S); habits(S); convTable(S); content(S); toolsTab(S);
   bars('hours', S.perHour, [...Array(24).keys()].map(h => h % 3 ? '' : h + 'h')); bars('weekdays', S.perWeekday, ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']);
@@ -89,7 +89,7 @@ function daily(S) {
 }
 
 function bars(id, vals, labels) {
-  const max = Math.max(1, ...vals), W = 420, H = 140, bw = W / vals.length;
+  const full = !$(id).closest('.two'), max = Math.max(1, ...vals), W = full ? 900 : 440, H = full ? 170 : 150, bw = W / vals.length;      // pleine largeur ou demi-largeur : le texte garde la meme taille
   $(id).innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '">' + vals.map((v, i) => '<rect x="' + (i * bw + 2) + '" y="' + (H - 18 - v / max * (H - 26)) + '" width="' + (bw - 4) + '" height="' + (v / max * (H - 26)) + '" rx="2" class="bar"><title>' + labels[i] + ' ' + nf.format(v) + ' messages</title></rect>' + (labels[i] ? '<text x="' + (i * bw + bw / 2) + '" y="' + (H - 4) + '" text-anchor="middle">' + labels[i] + '</text>' : '')).join('') + '</svg>';
 }
 
@@ -136,8 +136,8 @@ function content(S) {
 function list(id, obj, unit) { const e = Object.entries(obj).sort((a, b) => b[1] - a[1]), max = Math.max(1, ...e.map(x => x[1])); $(id).innerHTML = e.length ? e.slice(0, 30).map(([k, v]) => '<div><span style="flex:1">' + esc(k) + '<i style="width:' + (v / max * 100).toFixed(0) + '%"></i></span><b>' + nf.format(v) + '</b></div>').join('') : '<p class="small">None.</p>'; }
 function toolsTab(S) {
   const tt = Object.values(S.tools).reduce((a, b) => a + b, 0);
-  $('tool-cards').innerHTML = [card('Tool calls', nf.format(tt), Object.entries(S.tools).map(([k, v]) => nf.format(v) + ' ' + k).join(' · ') || 'none'), card('Thinking blocks', nf.format(S.thinking), 'extended thinking used'), card('Files sent', nf.format(S.files), size(S.fileBytes) + ' in total'), card('Artifacts', nf.format(S.artifacts), nf.format(S.artifactsPublic) + ' public · ' + nf.format(S.artifactViews) + ' views')].join('');
-  list('toolnames', S.toolNames || {}); list('filetypes', S.fileTypes || {});
+  $('tool-cards').innerHTML = [card('Tool calls', nf.format(tt), Object.entries(S.tools).map(([k, v]) => nf.format(v) + ' ' + k).join(' · ') || 'none'), card('Thinking blocks', nf.format(S.thinking), 'extended thinking used'), card('Files sent', S.files ? nf.format(S.files) : '–', S.files ? size(S.fileBytes) + ' in total' : 'not included in the official export'), card('Artifacts', nf.format(S.artifacts), nf.format(S.artifactsPublic) + ' public · ' + nf.format(S.artifactViews) + ' views')].join('');
+  list('toolnames', S.toolNames || {}); if (S.files) list('filetypes', S.fileTypes || {}); else $('filetypes').innerHTML = '<p class="small">Attachments are not included in the official claude.ai export.</p>';
 }
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b)); document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === 't-' + b.dataset.t)); }));
 $('conv-table').querySelectorAll('th').forEach(th => th.addEventListener('click', () => { SORT = { k: th.dataset.k, d: SORT.k === th.dataset.k ? -SORT.d : -1 }; if (STATS) convTable(STATS); }));
@@ -155,4 +155,5 @@ $('clear').addEventListener('click', () => { localStorage.removeItem(KEY); STATS
 $('exp-json').addEventListener('click', () => { if (!STATS) return; const copy = JSON.parse(JSON.stringify(STATS)); for (const c of copy.convs || []) c.title = ''; download('claude-usage-stats.json', 'application/json', JSON.stringify(copy, null, 1)); });      // export without titles
 $('exp-csv').addEventListener('click', () => STATS && download('claude-usage-per-day.csv', 'text/csv', 'date,your_messages,claude_replies,estimated_tokens\n' + Object.keys(STATS.perDay).sort().map(k => [k, STATS.perDay[k].h, STATS.perDay[k].a, STATS.perDay[k].tok].join(',')).join('\n')));
 const saved = localStorage.getItem(KEY);
-if (saved) { try { STATS = JSON.parse(saved); $('keep').checked = true; render(STATS); $('status').textContent = 'Statistics kept on this device (numbers only). Untick « Keep » or click Clear to remove them.'; } catch (e) { localStorage.removeItem(KEY); } }
+if (saved) { try { STATS = JSON.parse(saved); if (!STATS.heat || !STATS.convs || !STATS.sessions) throw new Error('old format');      // statistiques gardees par une ancienne version : on les ignore
+ $('keep').checked = true; render(STATS); $('status').textContent = 'Statistics kept on this device (numbers only). Untick « Keep » or click Clear to remove them.'; } catch (e) { localStorage.removeItem(KEY); } }

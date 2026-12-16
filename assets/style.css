@@ -25,7 +25,7 @@ button:hover { background:#33333a; transform:translateY(-1px); }
 .est { font-style:normal; font-size:10px; color:#f5c26b; border:1px solid #6a5222; border-radius:6px; padding:0 5px; margin-left:4px; }
 h2 { font-size:15px; margin:24px 0 8px; }
 .cal { background:var(--card); border-radius:14px; padding:14px; overflow-x:auto; } .cal text, .chart text { fill:var(--muted); font-size:10px; }
-.chart { background:var(--card); border-radius:14px; padding:10px 12px; } .chart svg { width:100%; height:auto; display:block; }
+.chart { background:var(--card); border-radius:14px; padding:10px 12px; } .chart svg { width:100%; height:auto; max-height:240px; display:block; }
 .chart .grid { stroke:#2a2a30; } .chart .line { fill:none; stroke:var(--accent); stroke-width:1.6; } .chart .area { fill:rgba(76,141,255,.15); } .chart .bar { fill:var(--accent); opacity:.8; } .chart .bar:hover { opacity:1; }
 .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px; }
 .how { background:var(--card2); border-radius:14px; padding:6px 18px 14px; margin-top:28px; } .how li { margin:4px 0; }
