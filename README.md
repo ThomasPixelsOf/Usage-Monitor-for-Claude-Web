@@ -32,7 +32,7 @@ Counted values are exact; tokens are estimates, because the export contains no t
 - The page's Content-Security-Policy (`connect-src 'none'`) blocks every network request. Check it in your browser's developer tools (Network tab), or go offline before dropping your file.
 - No cookies, trackers, analytics or external scripts. Optional « keep on this device » stores numbers only, in your browser.
 
-Full details: [Privacy](privacy.html) · [Terms & legal notice](terms.html).
+Full details on the website: [Privacy](https://thomaspixelsof.github.io/Usage-Monitor-for-Claude-Web/#privacy) · [Terms & legal notice](https://thomaspixelsof.github.io/Usage-Monitor-for-Claude-Web/#terms).
 
 ## Development
 

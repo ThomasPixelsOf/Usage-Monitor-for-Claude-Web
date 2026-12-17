@@ -8,19 +8,19 @@
 <title>Usage Monitor for Claude: view your export statistics</title>
 <meta name="description" content="View statistics from your claude.ai data export, entirely in your browser. Nothing is uploaded or stored. Unofficial, not affiliated with Anthropic.">
 <link rel="icon" href="assets/icon.png">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 </head>
-<body>
+<body id="top">
 <header>
   <img src="assets/icon.png" width="36" height="36" alt="">
   <div><h1>Usage Monitor for Claude</h1><p class="sub">Statistics from your claude.ai data export, computed in your browser</p></div>
-  <nav><a href="#how">How to use</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+  <nav><a href="#how">How to use</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></nav>
 </header>
 <p class="notice"><b>Unofficial.</b> Not affiliated with, endorsed by or sponsored by Anthropic. « Claude » is a trademark of Anthropic.</p>
 
 <main>
   <section class="trust">
-    <div><b>Nothing is uploaded</b><span>Your export is read in this tab only. The page is technically blocked from making any network request (see <a href="privacy.html#verify">how to check</a>).</span></div>
+    <div><b>Nothing is uploaded</b><span>Your export is read in this tab only. The page is technically blocked from making any network request (see <a href="#verify">how to check</a>).</span></div>
     <div><b>Nothing is stored</b><span>Close the tab and everything is gone. Optionally keep the numbers (never the text) on this device, and clear them in one click.</span></div>
     <div><b>Works offline</b><span>You can even disconnect from the internet before opening your export.</span></div>
   </section>
@@ -66,12 +66,87 @@
     </ol>
     <p class="small">Want live measurements (models, effort level, usage rate, API-equivalent cost)? Use the browser extension: <a href="https://github.com/ThomasPixelsOf/Claude-Web-Extension-Monitor">Usage Monitor for Claude</a>.</p>
   </section>
+
+  <section id="privacy" class="how doc">
+    <h2>Privacy</h2>
+<p><i>Last updated: 16 December 2026</i></p>
+
+<h3>In short</h3>
+<ul>
+  <li>Your export is processed <b>only in your browser</b>. It is never uploaded, sent or shared.</li>
+  <li><b>Nothing is stored</b> unless you tick « Keep the statistics on this device ». Then only numbers (never message text) are saved in your browser's local storage, and « Clear » removes them.</li>
+  <li><b>No account, no cookies, no trackers, no analytics, no advertising.</b></li>
+  <li>The maintainer of this project never receives any of your data.</li>
+</ul>
+
+<h3>What happens to your export</h3>
+<p>When you drop a file, your browser reads it into memory, unzips it and computes statistics with the code of this page. The message text is read only to count messages and estimate their length; it is never displayed, kept or transmitted. When you close or reload the tab, everything is discarded, except the numbers you chose to keep.</p>
+
+<h3 id="verify">How you can check it yourself</h3>
+<ul>
+  <li>The page sets a <b>Content-Security-Policy</b> with <code>connect-src 'none'</code>: your browser refuses any network request made by the page's code. You can see this rule in the page source.</li>
+  <li>Open your browser's developer tools, <b>Network</b> tab, then drop your export: no request is made.</li>
+  <li>Disconnect from the internet after the page has loaded: the tool still works.</li>
+  <li>The full source code is public and has no external libraries, scripts or fonts.</li>
+</ul>
+
+<h3>Local storage (optional)</h3>
+<p>If you tick « Keep the statistics on this device », the computed numbers are saved in your browser's <code>localStorage</code> for this site, so they are shown again on your next visit. Nothing else is stored. Untick the box or click « Clear » to delete them. You can also clear this site's data from your browser settings.</p>
+
+<h3>Hosting</h3>
+<p>This website is a set of static files hosted by <b>GitHub Pages</b>. Like any web host, GitHub may process technical data (such as your IP address) when your browser downloads the page, under its own privacy statement: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. The maintainer of this project has no access to these logs and does not use any analytics.</p>
+
+<h3>Your rights</h3>
+<p>Because the maintainer collects no personal data, there is nothing to access, correct or delete on our side. Data kept in your own browser is under your control and can be deleted at any time as explained above. For data held by Anthropic (your claude.ai account and export), refer to Anthropic's own privacy policy.</p>
+
+<h3>Children</h3>
+<p>This tool is not directed at children and collects no data from anyone.</p>
+
+<h3>Changes</h3>
+<p>Any change to this policy is published in the public repository, with its full history.</p>
+
+<h3>Contact</h3>
+<p>Questions or concerns: open an issue on the <a href="https://github.com/ThomasPixelsOf/Usage-Monitor-for-Claude-Web/issues">project repository</a>. Never post your export or any personal data there.</p>
+  </section>
+
+  <section id="terms" class="how doc">
+    <h2>Terms &amp; legal notice</h2>
+<p><i>Last updated: 16 December 2026</i></p>
+
+<h3>Unofficial project</h3>
+<p>Usage Monitor for Claude is an independent, open-source project. It is <b>not affiliated with, endorsed by or sponsored by Anthropic</b>. « Claude » and « Anthropic » are trademarks of Anthropic, PBC, used here only to describe what the tool works with. All other trademarks belong to their owners.</p>
+
+<h3>What the tool does</h3>
+<p>The website reads a data export that you obtained yourself from claude.ai and shows statistics about it, entirely in your browser. It does not connect to claude.ai or to any other service, and it does not access your account.</p>
+
+<h3>Use</h3>
+<ul>
+  <li>Use the tool only with exports of your own account, or exports you are allowed to process.</li>
+  <li>You remain responsible for your export file and for what you do with the statistics.</li>
+  <li>Do not use the tool to process data in breach of any law or of the terms of the service the data comes from.</li>
+</ul>
+
+<h3>Accuracy</h3>
+<p>Counted values (conversations, messages, regenerations, edits, thinking blocks, tool calls, files, artifacts) are computed from your export. Token figures are <b>estimates</b> (about 4 characters per token plus the context re-sent with each reply), because the export contains no token counts. They are indicative only and must not be relied on for billing or any official purpose. The export format may change at any time, which can make some figures unavailable or wrong.</p>
+
+<h3>No warranty, limitation of liability</h3>
+<p>The tool is provided <b>« as is », free of charge and without warranty of any kind</b>, express or implied, including fitness for a particular purpose. To the extent permitted by law, the maintainers are not liable for any damage arising from its use or from the inability to use it. Nothing in these terms limits rights that cannot be limited under the law that applies to you.</p>
+
+<h3>License</h3>
+<p>The source code is released under the <a href="https://github.com/ThomasPixelsOf/Usage-Monitor-for-Claude-Web/blob/main/LICENSE">MIT License</a>. Browser logos shown in related projects belong to their owners.</p>
+
+<h3>Publisher and hosting</h3>
+<p>Published by the maintainers of the open-source repository <a href="https://github.com/ThomasPixelsOf/Usage-Monitor-for-Claude-Web">Usage-Monitor-for-Claude-Web</a>, a non-commercial project. Hosted by GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Contact: through the repository's issues.</p>
+
+<h3>Changes</h3>
+<p>These terms may change; every version is kept in the public repository history.</p>
+  </section>
 </main>
 
 <footer>
-  <span>Open source (MIT) · <a href="https://github.com/ThomasPixelsOf/Usage-Monitor-for-Claude-Web">source code</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; legal notice</a></span>
+  <span>Open source (MIT) · <a href="https://github.com/ThomasPixelsOf/Usage-Monitor-for-Claude-Web">source code</a> · <a href="#privacy">Privacy</a> · <a href="#terms">Terms &amp; legal notice</a></span>
   <span>No cookies, no trackers, no analytics.</span>
 </footer>
-<script type="module" src="assets/app.js?v=3"></script>
+<script type="module" src="assets/app.js?v=4"></script>
 </body>
 </html>
