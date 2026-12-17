@@ -14,9 +14,9 @@
 
 | Home | Overview |
 |---|---|
-| ![Home: drop your export, nothing is uploaded](docs/site-home.png) | ![Overview: conversations, messages, active days, estimated tokens and activity calendar](docs/site-overview.png) |
+| ![Home: drop your export, nothing is uploaded](assets/screenshots/site-home.png) | ![Overview: conversations, messages, active days, estimated tokens and activity calendar](assets/screenshots/site-overview.png) |
 | **Habits** | **Tools & files** |
-| ![Habits: sessions, streaks, reply time and activity by hour](docs/site-habits.png) | ![Tools and files used by Claude](docs/site-tools.png) |
+| ![Habits: sessions, streaks, reply time and activity by hour](assets/screenshots/site-habits.png) | ![Tools and files used by Claude](assets/screenshots/site-tools.png) |
 
 ## How to use
 
