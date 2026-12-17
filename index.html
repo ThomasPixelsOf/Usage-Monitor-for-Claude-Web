@@ -8,17 +8,18 @@
 <title>Usage Monitor for Claude: view your export statistics</title>
 <meta name="description" content="View statistics from your claude.ai data export, entirely in your browser. Nothing is uploaded or stored. Unofficial, not affiliated with Anthropic.">
 <link rel="icon" href="assets/icon.png">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body id="top">
 <header>
   <img src="assets/icon.png" width="36" height="36" alt="">
   <div><h1>Usage Monitor for Claude</h1><p class="sub">Statistics from your claude.ai data export, computed in your browser</p></div>
-  <nav><a href="#how">How to use</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></nav>
+  <nav><a href="#home">Statistics</a><a href="#how">How to use</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></nav>
 </header>
 <p class="notice"><b>Unofficial.</b> Not affiliated with, endorsed by or sponsored by Anthropic. « Claude » is a trademark of Anthropic.</p>
 
 <main>
+<div class="page" data-page="home">
   <section class="trust">
     <div><b>Nothing is uploaded</b><span>Your export is read in this tab only. The page is technically blocked from making any network request (see <a href="#verify">how to check</a>).</span></div>
     <div><b>Nothing is stored</b><span>Close the tab and everything is gone. Optionally keep the numbers (never the text) on this device, and clear them in one click.</span></div>
@@ -67,7 +68,10 @@
     <p class="small">Want live measurements (models, effort level, usage rate, API-equivalent cost)? Use the browser extension: <a href="https://github.com/ThomasPixelsOf/Claude-Web-Extension-Monitor">Usage Monitor for Claude</a>.</p>
   </section>
 
-  <section id="privacy" class="how doc">
+</div>
+
+<div class="page" data-page="privacy" hidden>
+  <section class="how doc">
     <h2>Privacy</h2>
 <p><i>Last updated: 16 December 2026</i></p>
 
@@ -109,7 +113,10 @@
 <p>Questions or concerns: open an issue on the <a href="https://github.com/ThomasPixelsOf/Usage-Monitor-for-Claude-Web/issues">project repository</a>. Never post your export or any personal data there.</p>
   </section>
 
-  <section id="terms" class="how doc">
+</div>
+
+<div class="page" data-page="terms" hidden>
+  <section class="how doc">
     <h2>Terms &amp; legal notice</h2>
 <p><i>Last updated: 16 December 2026</i></p>
 
@@ -141,12 +148,14 @@
 <h3>Changes</h3>
 <p>These terms may change; every version is kept in the public repository history.</p>
   </section>
+</div>
 </main>
 
 <footer>
   <span>Open source (MIT) · <a href="https://github.com/ThomasPixelsOf/Usage-Monitor-for-Claude-Web">source code</a> · <a href="#privacy">Privacy</a> · <a href="#terms">Terms &amp; legal notice</a></span>
   <span>No cookies, no trackers, no analytics.</span>
 </footer>
-<script type="module" src="assets/app.js?v=4"></script>
+<script src="assets/router.js?v=5"></script>
+<script type="module" src="assets/app.js?v=5"></script>
 </body>
 </html>

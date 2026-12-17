@@ -41,3 +41,5 @@ footer { max-width:1100px; margin:0 auto; padding:18px; border-top:1px solid var
 .list { background:var(--card); border-radius:14px; padding:10px 14px; } .list div { display:flex; justify-content:space-between; gap:10px; padding:4px 0; border-bottom:1px solid var(--line); font-size:13px; } .list div:last-child { border:0; } .list i { display:block; height:4px; background:var(--accent); border-radius:2px; margin-top:3px; opacity:.7; }
 .heat text { fill:var(--muted); font-size:10px; }
 .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin-top:6px; } .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+
+[data-page][hidden] { display:none !important; } header nav a.on { color:var(--text, #f2f2f4); text-decoration:underline; text-underline-offset:4px; }
