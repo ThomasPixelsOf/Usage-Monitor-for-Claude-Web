@@ -8,6 +8,16 @@
 
 <p align="center"><a href="https://thomaspixelsof.github.io/Usage-Monitor-for-Claude-Web/"><b>Open the tool</b></a></p>
 
+## Screenshots
+
+*Made with a generated sample export: no real account or conversation.*
+
+| Home | Overview |
+|---|---|
+| ![Home: drop your export, nothing is uploaded](docs/site-home.png) | ![Overview: conversations, messages, active days, estimated tokens and activity calendar](docs/site-overview.png) |
+| **Habits** | **Tools & files** |
+| ![Habits: sessions, streaks, reply time and activity by hour](docs/site-habits.png) | ![Tools and files used by Claude](docs/site-tools.png) |
+
 ## How to use
 
 1. On claude.ai, open **Settings → Privacy → Export data** and download the archive from the email you receive.
